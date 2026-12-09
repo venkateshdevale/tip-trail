@@ -7,8 +7,54 @@
 
 **Not investment advice.** Tip Trail shows past outcomes of tips that SEBI (India's market regulator) quoted in its own orders. It never recommends a stock. Only people SEBI has ruled against are named; everyone else is anonymous.
 
-- Live page (Relate WASM, no install): `<!-- ENTRANT: GitHub Pages link -->`
 - Headline numbers: [RESULTS.md](RESULTS.md) · What we could not check: [MISSES.md](MISSES.md) · Claims and how to check each: [CLAIMS.md](CLAIMS.md) · Limits we set ourselves: [WILL_NOT_DO.md](WILL_NOT_DO.md)
+
+## Use case
+
+A finfluencer posts "buy X, target Y, stop-loss Z". Thousands of people act on it. Nobody checks later whether it worked, who copied it into paid groups, or whether the poster was selling while promoting. Regulators find out years later: SEBI's final order on one Indian tipster (Oct 2026) directs a ₹546.17 crore refund, and an SEC complaint alleges eight US influencers made about $100 million this way (allegations, not proven).
+
+The relationships that matter: **tipster → tip → stock → every trading day after it → verdict**, **tip ← paid groups that carried it, minutes apart**, and **influencer → post → own sale of the same stock minutes later**. A tip's outcome is a walk along a path of price days, and a copy ring is a fan-out pattern. Both are graph questions.
+
+| | Measured (`npm run check`, `npm run shuffle`, [TESTS.md](TESTS.md)) |
+|---|---|
+| **India (SEBI orders)** | 49 tips quoted word for word; target hit 9 of 17, stop-loss hit 8 of 11; one tip in 10 paid groups within 2 minutes; the graph flags the tipster **17 months** before SEBI's warning |
+| **USA (SEC complaint)** | **31 of 43** posts followed by the poster's own sale within 10 minutes (one Cypher pattern) |
+| **Not chance** | posts moved to a random minute of the same day: about **2 of 43** (1,000 runs, max 7) |
+| **AI alone** | an AI model with no tools gave **0 of 27** verdicts; 6 of its 16 price guesses were on the wrong side of the tip's own levels |
+| **Two engines agree** | Cypher verdicts vs a separate plain-JS checker: **63 of 63** |
+
+## How it uses Relate
+
+- **Mode: single file** (`dist/tiptrail.rl`), plus **in-process WASM** in the browser and Node (`@relate/relate-wasm` 1.5.0), plus an **OPFS** store in the browser for the user's own saved tips.
+- **Why this mode:** the case graph is evidence, and evidence should be one file anyone can open, query and share: `relate serve` opens it in Neo4j Browser, and the same Cypher runs in a browser tab with no server. A user's pasted tips are private, so they live in a Relate database inside their own browser and are never uploaded.
+- **What the graph models:**
+  - **Tips:** `(:Influencer)-[:POSTED]->(:Tip)-[:ON]->(:Stock)`, `(:Tip)-[:OUTCOME]->(:Verdict)`; every node keeps its source document and page
+  - **Prices:** `(:Stock)-[:HAS_BAR]->(:Bar)-[:NEXT]->(:Bar)`, so the next N trading days are a graph walk (`[:NEXT*1..20]`)
+  - **Spread:** `(:Channel)-[:CARRIED {minutes_after}]->(:Tip)`, `(:Channel)-[:CO_POSTED]->(:Channel)`, `(:Channel)-[:MEMBERS_TRADED]->(:Tip)`
+  - **USA:** `(:Influencer)-[:SAID]->(:Stock)<-[:SOLD]-(:Influencer)` with minute timestamps
+  - **World ripple:** `(:Day)-[:NEXT]->(:Day)` per market, `(:Shock)-[:HIT]->(:Market)`
+  - Every verdict and pattern is one named statement in [`cypher/tiptrail.cypher`](cypher/tiptrail.cypher), shared by Node, the browser and the MCP server. The ontology (`db.ontology.set`) is in [`ontology/`](ontology/).
+
+## Setup and run
+
+Prerequisites: Node 20+ and git. No database server, no API keys, no paid services.
+
+```powershell
+git clone https://github.com/venkateshdevale/tip-trail; cd tip-trail
+npm ci
+npm run check     # fetch free daily prices, build the graph, write all 63 verdicts (RESULTS.md)
+npm run shuffle   # the shuffle test: 31 real vs about 2 by chance
+npm run view      # http://localhost:8791/web/ : landing page + Command Center, Relate running in your tab
+npm run rl        # rebuild the single-file store dist/tiptrail.rl
+```
+
+## Where the data lives
+
+- **Persistent Relate store:** [`dist/tiptrail.rl`](dist/tiptrail.rl): the case graph in one file (influencers, tips, channels, verdicts, sources). Open it with `relate serve --database dist/tiptrail.rl` or query it with `relate query "MATCH (t:Tip)-[:OUTCOME]->(v) RETURN v.result, count(*)" --database dist/tiptrail.rl`.
+- **The same graph as Cypher text:** [`dist/tiptrail.cypher`](dist/tiptrail.cypher).
+- **Inputs:** [`data/`](data/): every tip, post and sale copied from the SEBI orders and the SEC complaint, with page numbers ([`data/sources.csv`](data/sources.csv)).
+- **Prices:** fetched at run time from Yahoo Finance's free chart endpoint into `.cache/`, never committed or redistributed.
+- **Your own tips:** in your browser's private storage (OPFS), never uploaded.
 
 ## What it found (from `npm run check`)
 

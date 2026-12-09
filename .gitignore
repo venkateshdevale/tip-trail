@@ -1,6 +1,7 @@
 node_modules/
 .cache/
 dist/*.rl
+!dist/tiptrail.rl
 dist/*.auth-token
 
 # local build / caches
