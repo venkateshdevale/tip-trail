@@ -1,5 +1,14 @@
 # Devpost text (short version, for the entrant to edit and paste)
 
+## Form fields
+- **Video:** https://youtu.be/H4GRfWyRaAg
+- **Repo ("Try it out"):** https://github.com/venkateshdevale/tip-trail
+- **Live site:** https://venkateshdevale.github.io/tip-trail/web/ (after GitHub Pages is on)
+- **Which Relate mode:** Single file
+- **Path to the persistent store:** `dist/tiptrail.rl`
+- **Why this mode:** The case graph is evidence, so it ships as one file anyone can open with `relate serve` or query from the CLI. The same Cypher also runs in-process in the browser (WASM), and a user's own tips stay private in a Relate database inside their browser (OPFS).
+- **"Relate is running in my code":** tick it.
+
 ## Name
 Tip Trail
 
@@ -62,6 +71,6 @@ relate, cypher, webassembly, opfs, javascript, node.js, d3, mcp, yahoo-finance (
 Relate (Apache-2.0), d3 and topojson (BSD/ISC), world-atlas (ISC), Yahoo Finance chart and search endpoints (free, fetched at run time, not redistributed), an SEC complaint and SEBI orders (public PDFs).
 
 ## AI tools used
-<!-- ENTRANT: state exactly what you used. If the video voice is made with ElevenLabs, list it here too. Every verdict is computed by Cypher, not by AI. -->
+ElevenLabs (voice for the demo video). In the AI-alone test, an AI model (Claude Haiku, no tools) was the baseline being tested. No AI writes any verdict: every verdict is computed by Cypher on real prices.
 
 Not investment advice.
