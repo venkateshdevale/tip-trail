@@ -3,7 +3,7 @@
 ## Form fields
 - **Video:** https://youtu.be/H4GRfWyRaAg
 - **Repo ("Try it out"):** https://github.com/venkateshdevale/tip-trail
-- **Live site:** https://venkateshdevale.github.io/tip-trail/web/ (after GitHub Pages is on)
+- **Live site:** https://venkateshdevale.github.io/tip-trail/web/
 - **Which Relate mode:** Single file
 - **Path to the persistent store:** `dist/tiptrail.rl`
 - **Why this mode:** The case graph is evidence, so it ships as one file anyone can open with `relate serve` or query from the CLI. The same Cypher also runs in-process in the browser (WASM), and a user's own tips stay private in a Relate database inside their browser (OPFS).

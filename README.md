@@ -7,6 +7,7 @@
 
 **Not investment advice.** Tip Trail shows past outcomes of tips that SEBI (India's market regulator) quoted in its own orders. It never recommends a stock. Only people SEBI has ruled against are named; everyone else is anonymous.
 
+- **Live, no install:** https://venkateshdevale.github.io/tip-trail/web/ (landing) · [Command Center](https://venkateshdevale.github.io/tip-trail/web/command.html). Relate runs in your tab; live prices need `npm run view`.
 - Headline numbers: [RESULTS.md](RESULTS.md) · What we could not check: [MISSES.md](MISSES.md) · Claims and how to check each: [CLAIMS.md](CLAIMS.md) · Limits we set ourselves: [WILL_NOT_DO.md](WILL_NOT_DO.md)
 
 ## Use case
