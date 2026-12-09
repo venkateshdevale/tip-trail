@@ -13,7 +13,7 @@
 Tip Trail
 
 ## Tagline
-Paste a stock tip. See if it worked, who copied it, and who sold. One Relate graph, running in your browser.
+They said "buy". Then they sold. Check any tip.
 
 ## The 10-second pitch (USP)
 - **Influencers say “buy”. Then they sell.** The SEC alleges eight of them made about $100 million this way.
