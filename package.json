@@ -1,0 +1,22 @@
+{
+  "name": "tip-trail",
+  "version": "1.0.0",
+  "description": "Tip Trail: checks finfluencer stock tips from SEBI orders against real NSE prices, in one Relate graph. Not investment advice.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node src/run.mjs",
+    "view": "node src/serve.mjs",
+    "telegram": "node src/telegram.mjs",
+    "mcp": "node src/mcp.mjs",
+    "rl": "node src/export-rl.mjs",
+    "neo4j": "node src/neo4j.mjs",
+    "shuffle": "node src/shuffle.mjs 1000"
+  },
+  "dependencies": {
+    "@relate/relate-wasm": "1.5.0"
+  }
+}

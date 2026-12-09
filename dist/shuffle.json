@@ -1,0 +1,25 @@
+{
+  "test": "Move each post to a random minute of the same trading day; sales stay put; same Cypher (us_summary)",
+  "posts": 43,
+  "observed": 31,
+  "runs": 1000,
+  "seed": 20261209,
+  "shuffled_mean": 2.16,
+  "shuffled_median": 2,
+  "shuffled_p95": 5,
+  "shuffled_max": 7,
+  "runs_reaching_observed": 0,
+  "p_value": "< 0.001",
+  "histogram": {
+    "0": 93,
+    "1": 279,
+    "2": 251,
+    "3": 212,
+    "4": 101,
+    "5": 47,
+    "6": 16,
+    "7": 1
+  },
+  "relate_ms": 8503,
+  "note": "SEC complaint data: allegations, not proven. The SEC chose these posts, so this tests timing, not how common the pattern is."
+}

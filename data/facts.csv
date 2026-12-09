@@ -1,0 +1,9 @@
+id,influencer,kind,text,value,source,page
+F1,BOC,claim,"BoC algorithm 'clocking a profit accuracy of 95%'",95%,SEBI-BOC-FINAL,33
+F2,BOC,record,"Net trading loss of the founder: Rs 2,89,60,828 between 1 Jan 2021 and 7 Jul 2023 (while claiming 95% accuracy)",-28960828,SEBI-BOC-FINAL,34
+F3,BOC,claim,"Course 'MSP' full form: 'Make sureshot profit'",,SEBI-BOC-FINAL,34
+F4,AS,record,"186 Mentorship participants, 6 months after the course: net loss Rs 1,93,03,544.95; 121 of 186 (65%) lost money",-19303545,SEBI-AS-INTERIM,97
+F5,AS,record,"Members traded in 33 of 34 sampled recommendations",33/34,SEBI-AS-INTERIM,76
+F6,AS,record,"Refund ordered of Rs 546.17 crore collected as fees for unregistered advice",-5461700000,SEBI-AS-FINAL,168
+F7,AS,record,"1683 participants paid about Rs 30,000 each for VOW groups",1683,SEBI-AS-INTERIM,69
+F8,D,record,"SEC alleges the eight influencers earned about $100 million from Jan 2020 by recommending stocks while selling them",100000000,SEC-ATLAS,2

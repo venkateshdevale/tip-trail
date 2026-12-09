@@ -1,0 +1,137 @@
+{
+ "AS01": {
+  "truth": "TARGET_FIRST",
+  "verdict": "HIT_TARGET",
+  "entry": "419.55 2025-04-28"
+ },
+ "AS02": {
+  "truth": "NEITHER",
+  "verdict": "EXPIRED",
+  "entry": ""
+ },
+ "AS03": {
+  "truth": "STOPLOSS_FIRST",
+  "verdict": "HIT_STOPLOSS",
+  "entry": "271.9 2024-05-13"
+ },
+ "AS04": {
+  "truth": "NEITHER",
+  "verdict": "EXPIRED",
+  "entry": "334.4 2022-08-22"
+ },
+ "AS06": {
+  "truth": "STOPLOSS_FIRST",
+  "verdict": "HIT_STOPLOSS",
+  "entry": "468.98 2020-11-25"
+ },
+ "AS08": {
+  "truth": "STOPLOSS_FIRST",
+  "verdict": "HIT_STOPLOSS",
+  "entry": "88.15 2023-12-14"
+ },
+ "AS10": {
+  "truth": "NEITHER",
+  "verdict": "EXPIRED",
+  "entry": "114.8 2025-05-05"
+ },
+ "AS11": {
+  "truth": "STOPLOSS_FIRST",
+  "verdict": "HIT_STOPLOSS",
+  "entry": "113.9 2025-05-05"
+ },
+ "AS12": {
+  "truth": "STOPLOSS_FIRST",
+  "verdict": "HIT_STOPLOSS",
+  "entry": "430.25 2025-05-05"
+ },
+ "AS13": {
+  "truth": "TARGET_FIRST",
+  "verdict": "HIT_TARGET",
+  "entry": "358.76 2024-04-08"
+ },
+ "AS14": {
+  "truth": "STOPLOSS_FIRST",
+  "verdict": "HIT_STOPLOSS",
+  "entry": "358.76 2024-04-08"
+ },
+ "AS18": {
+  "truth": "TARGET_FIRST",
+  "verdict": "HIT_TARGET",
+  "entry": ""
+ },
+ "AS19": {
+  "truth": "NEITHER",
+  "verdict": "EXPIRED",
+  "entry": "45.6 2022-06-17"
+ },
+ "AS20": {
+  "truth": "NEITHER",
+  "verdict": "EXPIRED",
+  "entry": "522 2022-06-17"
+ },
+ "AS21": {
+  "truth": "NEITHER",
+  "verdict": "EXPIRED",
+  "entry": ""
+ },
+ "AS22": {
+  "truth": "TARGET_FIRST",
+  "verdict": "HIT_TARGET",
+  "entry": "730 2024-03-19"
+ },
+ "AS23": {
+  "truth": "TARGET_FIRST",
+  "verdict": "HIT_TARGET",
+  "entry": "138.17 2024-12-03"
+ },
+ "AS34": {
+  "truth": "STOPLOSS_FIRST",
+  "verdict": "HIT_STOPLOSS",
+  "entry": "226.32 2023-09-12"
+ },
+ "AS38": {
+  "truth": "TARGET_FIRST",
+  "verdict": "HIT_TARGET",
+  "entry": "190.65 2023-07-05"
+ },
+ "AS44": {
+  "truth": "STOPLOSS_FIRST",
+  "verdict": "STOP_PASSED_AT_ENTRY",
+  "entry": ""
+ },
+ "AS47": {
+  "truth": "TARGET_FIRST",
+  "verdict": "HIT_TARGET",
+  "entry": ""
+ },
+ "AS48": {
+  "truth": "TARGET_FIRST",
+  "verdict": "HIT_TARGET",
+  "entry": ""
+ },
+ "AS49": {
+  "truth": "TARGET_FIRST",
+  "verdict": "TARGET_PASSED_AT_ENTRY",
+  "entry": "23337.9 2024-06-03"
+ },
+ "US08": {
+  "truth": "TARGET_FIRST",
+  "verdict": "HIT_TARGET",
+  "entry": "14404.5 2021-06-30"
+ },
+ "US10": {
+  "truth": "TARGET_FIRST",
+  "verdict": "HIT_TARGET",
+  "entry": "77.6 2021-03-02"
+ },
+ "US13": {
+  "truth": "NEITHER",
+  "verdict": "EXPIRED",
+  "entry": "35.8 2021-08-11"
+ },
+ "US14": {
+  "truth": "TARGET_FIRST",
+  "verdict": "HIT_TARGET",
+  "entry": "39.28 2021-08-11"
+ }
+}

@@ -1,0 +1,12 @@
+what,date,reason,source,page
+"Baap of Chart chat calls, e.g. 'Buy 18700 pe 2 lots at cmp of 8th June'",,"Option calls with no year, no target and no stop-loss: cannot be priced",SEBI-BOC-FINAL,21
+"Nifty/Bank Nifty option trades shown live (many sessions)",various,"Options and futures prices are not in the free daily feed; only cash shares and the Nifty 50 index are checked",SEBI-AS-INTERIM,25-55
+"Natural Gas, Crude Oil, Silver, British Pound/INR calls",various,"Commodities and currency: out of scope (NSE shares only)",SEBI-AS-INTERIM,11-83
+"Hindustan Motors 'I'm out. 50% toh main nikal gaya'",2024-05-11,"An exit of his own position, not a forward call",SEBI-AS-INTERIM,15
+"GAIL 'Just as discussed... 116-117 levels were good'",2023-10-31,"Said after the move (hindsight), not a forward call",SEBI-AS-INTERIM,67-68
+"Inox Wind 'Yahan par tumko resistance hai...kai ko buy karne ko re baba'",2025-03-09,"Ambiguous direction (warning against buying at resistance)",SEBI-AS-INTERIM,11
+"ICICI Bank 'correction khatam hua to upar jaayega... Call khareed nahin sakte'",2025-03-09,"Conditional and mixed (says up later, but do not buy calls): direction unclear",SEBI-AS-INTERIM,13
+"Tata Communications chart, 'abhi TANLA ka target kya hai... 800-850 tak jayega'",2020-11-25,"Transcript names TANLA while the chart is Tata Communications: stock unclear",SEBI-AS-INTERIM,29
+"Divi's Laboratories options (entry 131/132, stop-loss 152)",2025-02-10,"Option contract levels, not share prices",SEBI-AS-INTERIM,40
+"Zodiac Clothing second level 'below this (90.25)'",2025-05-04,"Duplicate of AS11; the stricter 100 level he said last is used",SEBI-AS-INTERIM,42
+"Kotak Mahindra Bank 'Ye idhar Swing aayega' style follow-ups",2024-04-06,"Same tip as AS13 restated",SEBI-AS-INTERIM,45

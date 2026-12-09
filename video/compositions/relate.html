@@ -1,0 +1,47 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090b;overflow:hidden;font-family:"Inter",sans-serif;color:#e7e9ea}
+.bg{position:absolute;inset:0;background-image:linear-gradient(rgba(34,211,238,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.045) 1px,transparent 1px);background-size:64px 64px}
+.vig{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 45%,transparent 40%,rgba(0,0,0,.75))}
+.mono{font-family:"IBM Plex Mono",monospace}
+.kicker{position:absolute;left:150px;top:110px;font:600 22px "IBM Plex Mono",monospace;letter-spacing:.28em;color:#22d3ee}
+.shot{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.tag{display:inline-block;border:2px solid currentColor;padding:6px 14px;font:700 22px "IBM Plex Mono",monospace;letter-spacing:.18em}
+
+#r-shot{transform-origin:62% 30%}
+#r-dim{position:absolute;inset:0;background:rgba(7,9,11,.55)}
+#r-badge{position:absolute;left:330px;top:250px;display:flex;align-items:center;gap:22px;padding:24px 34px;border:2px solid #22d3ee;background:rgba(8,20,24,.96);box-shadow:0 0 80px -10px rgba(34,211,238,.7)}
+#r-hex{width:46px;height:52px;background:#22d3ee;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+#r-badge b{font:700 44px Inter;color:#fff}#r-badge span{display:block;font:600 22px "IBM Plex Mono",monospace;letter-spacing:.18em;color:#22d3ee}
+#r-chips{position:absolute;left:330px;top:420px;display:flex;gap:18px}
+.chip{padding:14px 22px;border:2px solid #3ddc97;color:#3ddc97;background:rgba(7,9,11,.9);font:700 28px "IBM Plex Mono",monospace;letter-spacing:.1em}
+#r-code{position:absolute;left:330px;top:540px;width:1260px;padding:28px 34px;background:rgba(7,9,11,.95);border:1px solid #2c3337;font:500 24px/1.6 "IBM Plex Mono",monospace;color:#a99cff;white-space:pre}
+#r-code i{font-style:normal;color:#6c7378}
+</style>
+  <div id="root" data-composition-id="relate" data-width="1920" data-height="1080">
+    <div class="bg" data-layout-ignore></div>
+    <img id="r-shot" class="shot" src="assets/cc-us.png" alt="Tip Trail Command Center">
+    <div id="r-dim"></div>
+    <div id="r-badge"><div id="r-hex"></div><div><span>POWERED BY RELATE</span><b>A graph database inside your browser</b></div></div>
+    <div id="r-chips"><div class="chip" id="r-c1">NO SERVER</div><div class="chip" id="r-c2">NO AI GUESSING</div><div class="chip" id="r-c3" style="border-color:#22d3ee;color:#22d3ee">CYPHER WRITES THE VERDICT</div></div>
+    <div id="r-code"><i>// cypher/tiptrail.cypher · verdicts (excerpt)</i>
+MATCH (t:Tip)-[:ON]-&gt;(:Stock)-[:HAS_BAR]-&gt;(b:Bar)
+WHERE b.i &gt;= t.scan_from AND b.i &lt; t.scan_from + t.horizon
+…
+WHEN tf IS NOT NULL AND (sf IS NULL OR tf &lt; sf) THEN &#x27;HIT_TARGET&#x27;
+WHEN sf IS NOT NULL AND (tf IS NULL OR sf &lt; tf) THEN &#x27;HIT_STOPLOSS&#x27;</div>
+    <div class="vig" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#r-shot", {scale:1.25, opacity:0}, {scale:1.05, opacity:1, duration:1.2, ease:"power3.out"}, 0);
+    tl.to("#r-shot", {scale:1, duration:8, ease:"none"}, 1.2);
+    tl.fromTo("#r-dim", {opacity:0}, {opacity:1, duration:.5}, .4);
+    tl.fromTo("#r-badge", {opacity:0, x:-60}, {opacity:1, x:0, duration:.5, ease:"power3.out"}, .2);
+    tl.fromTo("#r-c1", {opacity:0, y:20}, {opacity:1, y:0, duration:.25}, 5.04);
+    tl.fromTo("#r-c2", {opacity:0, y:20}, {opacity:1, y:0, duration:.25}, 6.24);
+    tl.fromTo("#r-c3", {opacity:0, y:20}, {opacity:1, y:0, duration:.25}, 7.6);
+    tl.fromTo("#r-code", {opacity:0, y:30}, {opacity:1, y:0, duration:.4}, 7.8);
+    window.__timelines["relate"] = tl;
+  </script>
+</template>

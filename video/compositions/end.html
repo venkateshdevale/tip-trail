@@ -1,0 +1,35 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090b;overflow:hidden;font-family:"Inter",sans-serif;color:#e7e9ea}
+.bg{position:absolute;inset:0;background-image:linear-gradient(rgba(34,211,238,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.045) 1px,transparent 1px);background-size:64px 64px}
+.vig{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 45%,transparent 40%,rgba(0,0,0,.75))}
+.mono{font-family:"IBM Plex Mono",monospace}
+.kicker{position:absolute;left:150px;top:110px;font:600 22px "IBM Plex Mono",monospace;letter-spacing:.28em;color:#22d3ee}
+.shot{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.tag{display:inline-block;border:2px solid currentColor;padding:6px 14px;font:700 22px "IBM Plex Mono",monospace;letter-spacing:.18em}
+
+#e-logo{position:absolute;left:0;right:0;top:250px;display:flex;justify-content:center}
+#e-t{position:absolute;left:0;right:0;top:390px;text-align:center;font:200 150px Inter;letter-spacing:.16em;text-indent:.16em;color:#fff}
+#e-s{position:absolute;left:0;right:0;top:590px;text-align:center;font:500 46px Inter;color:#e7e9ea}
+#e-s2{position:absolute;left:0;right:0;top:665px;text-align:center;font:600 46px Inter;color:#22d3ee}
+#e-b{position:absolute;left:0;right:0;top:780px;text-align:center;font:600 22px "IBM Plex Mono",monospace;letter-spacing:.24em;color:#6c7378}
+</style>
+  <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+    <div class="bg" data-layout-ignore></div>
+    <div id="e-logo"><svg width="120" height="120" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="#22d3ee" stroke-width="1.2" opacity=".5"/><circle cx="17" cy="17" r="9.5" fill="#0e3a44" stroke="#22d3ee" stroke-width="1.2"/><path d="M11.5 19.5l3.5-3.5 2.6 2.6 5-5.6" stroke="#e7fbff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="e-t">TIP TRAIL</div>
+    <div id="e-s">Every tip leaves a trail.</div>
+    <div id="e-s2">Follow it, before you follow the tip.</div>
+    <div id="e-b">POWERED BY RELATE · NOT INVESTMENT ADVICE · SEC CASE: ALLEGED, NOT PROVEN</div>
+    <div class="vig" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#e-logo", {opacity:0, scale:.6}, {opacity:1, scale:1, duration:.6, ease:"back.out(2)"}, 0.1);
+    tl.fromTo("#e-t", {opacity:0, scale:1.15}, {opacity:1, scale:1, duration:1, ease:"power3.out"}, 0.2);
+    tl.fromTo("#e-s", {opacity:0, y:20}, {opacity:1, y:0, duration:.5}, 1.1);
+    tl.fromTo("#e-s2", {opacity:0, y:20}, {opacity:1, y:0, duration:.5}, 3.0);
+    tl.fromTo("#e-b", {opacity:0}, {opacity:1, duration:.6}, 4.2);
+    window.__timelines["end"] = tl;
+  </script>
+</template>

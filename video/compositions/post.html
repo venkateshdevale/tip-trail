@@ -1,0 +1,36 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090b;overflow:hidden;font-family:"Inter",sans-serif;color:#e7e9ea}
+.bg{position:absolute;inset:0;background-image:linear-gradient(rgba(34,211,238,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.045) 1px,transparent 1px);background-size:64px 64px}
+.vig{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 45%,transparent 40%,rgba(0,0,0,.75))}
+.mono{font-family:"IBM Plex Mono",monospace}
+.kicker{position:absolute;left:150px;top:110px;font:600 22px "IBM Plex Mono",monospace;letter-spacing:.28em;color:#22d3ee}
+.shot{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.tag{display:inline-block;border:2px solid currentColor;padding:6px 14px;font:700 22px "IBM Plex Mono",monospace;letter-spacing:.18em}
+
+#p-clock{position:absolute;left:150px;top:150px;font:600 120px "IBM Plex Mono",monospace;color:#fff;letter-spacing:-.02em}
+#p-clock small{display:block;font:600 22px "IBM Plex Mono",monospace;letter-spacing:.28em;color:#6c7378;margin-top:10px}
+#p-card{position:absolute;left:760px;top:300px;width:1000px;padding:44px 48px;background:#0e1214;border:1px solid #2c3337;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+#p-head{display:flex;align-items:center;gap:20px;margin-bottom:28px}
+#p-av{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#f5b942,#ff6b6b)}
+#p-name{font:700 30px Inter}#p-handle{font:500 22px "IBM Plex Mono",monospace;color:#6c7378;margin-top:4px}
+#p-text{font:500 46px/1.32 Inter;color:#fff}
+.w{opacity:0}
+#p-meta{margin-top:30px;font:500 22px "IBM Plex Mono",monospace;color:#6c7378;letter-spacing:.08em}
+</style>
+  <div id="root" data-composition-id="post" data-width="1920" data-height="1080">
+    <div class="bg" data-layout-ignore></div>
+    <div id="p-clock">10:17 AM<small>30 JUNE 2021 · NEW YORK</small></div>
+    <div id="p-card"><div id="p-head"><div id="p-av"></div><div><div id="p-name">A stock influencer</div><div id="p-handle">X (Twitter) · big following</div></div></div>
+      <div id="p-text"><span class="w" id="p-w0">I</span> <span class="w" id="p-w1">think</span> <span class="w" id="p-w2">$ALZN</span> <span class="w" id="p-w3">is</span> <span class="w" id="p-w4">the</span> <span class="w" id="p-w5">next</span> <span class="w" id="p-w6">sick</span> <span class="w" id="p-w7">mover.</span> <span class="w" id="p-w8">I</span> <span class="w" id="p-w9">have</span> <span class="w" id="p-w10">some</span> <span class="w" id="p-w11">added.</span> <span class="w" id="p-w12">I</span> <span class="w" id="p-w13">think</span> <span class="w" id="p-w14">it</span> <span class="w" id="p-w15">breaks</span> <span class="w" id="p-w16">12</span> <span class="w" id="p-w17">today.</span></div><div id="p-meta">SEC COMPLAINT, P.25 · ALLEGED, NOT PROVEN</div></div>
+    <div class="vig" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#p-clock", {opacity:0, y:30}, {opacity:1, y:0, duration:.5, ease:"power3.out"}, 0.15);
+    tl.fromTo("#p-card", {opacity:0, y:60, scale:.96}, {opacity:1, y:0, scale:1, duration:.7, ease:"power3.out"}, 1.6);
+    tl.fromTo(".w", {opacity:0}, {opacity:1, duration:.05, stagger:0.19}, 4.4);
+    tl.to("#p-card", {scale:1.02, duration:3, ease:"none"}, 5.5);
+    window.__timelines["post"] = tl;
+  </script>
+</template>

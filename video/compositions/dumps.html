@@ -1,0 +1,41 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090b;overflow:hidden;font-family:"Inter",sans-serif;color:#e7e9ea}
+.bg{position:absolute;inset:0;background-image:linear-gradient(rgba(34,211,238,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.045) 1px,transparent 1px);background-size:64px 64px}
+.vig{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 45%,transparent 40%,rgba(0,0,0,.75))}
+.mono{font-family:"IBM Plex Mono",monospace}
+.kicker{position:absolute;left:150px;top:110px;font:600 22px "IBM Plex Mono",monospace;letter-spacing:.28em;color:#22d3ee}
+.shot{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.tag{display:inline-block;border:2px solid currentColor;padding:6px 14px;font:700 22px "IBM Plex Mono",monospace;letter-spacing:.18em}
+
+#d-big{position:absolute;left:150px;top:160px;font:900 220px/1 Inter;color:#fff;letter-spacing:-.04em}
+#d-big span{color:#ff6b6b}
+#d-sub{position:absolute;left:160px;top:410px;width:760px;font:500 40px/1.35 Inter;color:#a3a9ad}
+#d-grid{position:absolute;left:1020px;top:170px;width:760px;display:grid;grid-template-columns:repeat(9,68px);gap:14px}
+.sq{width:68px;height:68px;border:2px solid #3ddc97;background:rgba(61,220,151,.12)}
+#d-code{position:absolute;left:150px;top:700px;width:1620px;padding:26px 32px;background:#0b0e10;border:1px solid #22d3ee;font:500 30px/1.5 "IBM Plex Mono",monospace;color:#a99cff;white-space:pre}
+#d-code i{font-style:normal;color:#6c7378}
+#d-leg{position:absolute;left:1020px;top:620px;font:600 22px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#6c7378}
+</style>
+  <div id="root" data-composition-id="dumps" data-width="1920" data-height="1080">
+    <div class="bg" data-layout-ignore></div>
+    <div id="d-big"><span>31</span> / 43</div>
+    <div id="d-sub">“I'm buying” posts followed by the poster's own sale within 10 minutes.</div>
+    <div id="d-grid"><div class="sq r" id="d-s0"></div><div class="sq r" id="d-s1"></div><div class="sq r" id="d-s2"></div><div class="sq r" id="d-s3"></div><div class="sq r" id="d-s4"></div><div class="sq r" id="d-s5"></div><div class="sq r" id="d-s6"></div><div class="sq r" id="d-s7"></div><div class="sq r" id="d-s8"></div><div class="sq r" id="d-s9"></div><div class="sq r" id="d-s10"></div><div class="sq r" id="d-s11"></div><div class="sq r" id="d-s12"></div><div class="sq r" id="d-s13"></div><div class="sq r" id="d-s14"></div><div class="sq r" id="d-s15"></div><div class="sq r" id="d-s16"></div><div class="sq r" id="d-s17"></div><div class="sq r" id="d-s18"></div><div class="sq r" id="d-s19"></div><div class="sq r" id="d-s20"></div><div class="sq r" id="d-s21"></div><div class="sq r" id="d-s22"></div><div class="sq r" id="d-s23"></div><div class="sq r" id="d-s24"></div><div class="sq r" id="d-s25"></div><div class="sq r" id="d-s26"></div><div class="sq r" id="d-s27"></div><div class="sq r" id="d-s28"></div><div class="sq r" id="d-s29"></div><div class="sq r" id="d-s30"></div><div class="sq" id="d-s31"></div><div class="sq" id="d-s32"></div><div class="sq" id="d-s33"></div><div class="sq" id="d-s34"></div><div class="sq" id="d-s35"></div><div class="sq" id="d-s36"></div><div class="sq" id="d-s37"></div><div class="sq" id="d-s38"></div><div class="sq" id="d-s39"></div><div class="sq" id="d-s40"></div><div class="sq" id="d-s41"></div><div class="sq" id="d-s42"></div></div>
+    <div id="d-leg">EACH SQUARE = ONE POST · RED = SOLD ≤ 10 MIN (ALLEGED)</div>
+    <div id="d-code"><i>// sold_while_promoting · one graph pattern</i>
+MATCH (i:Influencer)-[p:SAID]->(s:Stock)&lt;-[x:SOLD]-(i)
+WHERE x.at_min - p.at_min &lt;= 10</div>
+    <div class="vig" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#d-big", {opacity:0, scale:.7, transformOrigin:"0 50%"}, {opacity:1, scale:1, duration:.4, ease:"back.out(2)"}, 0.05);
+    tl.fromTo("#d-sub", {opacity:0}, {opacity:1, duration:.4}, 1.6);
+    tl.fromTo(".sq", {opacity:0, scale:.4}, {opacity:1, scale:1, duration:.15, stagger:.02}, 0.3);
+    tl.to(".sq.r", {borderColor:"#ff6b6b", backgroundColor:"rgba(255,107,107,.55)", duration:.15, stagger:.11}, 2.6);
+    tl.fromTo("#d-leg", {opacity:0}, {opacity:1, duration:.3}, 3);
+    tl.fromTo("#d-code", {opacity:0, y:30}, {opacity:1, y:0, duration:.4, ease:"power3.out"}, 6.6);
+    window.__timelines["dumps"] = tl;
+  </script>
+</template>

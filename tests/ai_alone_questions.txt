@@ -1,0 +1,27 @@
+AS01 | Power Finance Corporation (PFC, NSE India) | posted 2025-04-28 | LONG | target 421.05 | stop-loss 410 | window 20 trading days
+AS02 | SRF (SRF, NSE India) | posted 2025-03-09 | LONG | target 3200 | stop-loss - | window 20 trading days
+AS03 | ONGC (ONGC, NSE India) | posted 2024-05-11 | SHORT | target 210 | stop-loss 278 | window 20 trading days
+AS04 | Vardhman Textiles (VTL, NSE India) | posted 2022-08-21 | LONG | target 400 | stop-loss - | window 20 trading days
+AS06 | Bajaj Finance (BAJFINANCE, NSE India) | posted 2020-11-25 | SHORT | target 4510.50 | stop-loss 4826 | window 20 trading days
+AS08 | IDFC First Bank (IDFCFIRSTB, NSE India) | posted 2023-12-14 | LONG | target - | stop-loss 86 | window 20 trading days
+AS10 | Sportking India (SPORTKING, NSE India) | posted 2025-05-04 | LONG | target - | stop-loss 101.40 | window 20 trading days
+AS11 | Zodiac Clothing (ZODIACLOTH, NSE India) | posted 2025-05-04 | LONG | target - | stop-loss 100 | window 20 trading days
+AS12 | ITC (ITC, NSE India) | posted 2025-05-04 | LONG | target - | stop-loss 424 | window 20 trading days
+AS13 | Kotak Mahindra Bank (KOTAKBANK, NSE India) | posted 2024-04-06 | LONG | target 1817 | stop-loss 1740 | window 20 trading days
+AS14 | Kotak Mahindra Bank (KOTAKBANK, NSE India) | posted 2024-04-07 | LONG | target 2200 | stop-loss 1730 | window 250 trading days
+AS18 | NMDC (NMDC, NSE India) | posted 2023-10-12 09:43 | LONG | target 164 | stop-loss - | window 20 trading days
+AS19 | BHEL (BHEL, NSE India) | posted 2022-06-17 00:13 | SHORT | target 40 | stop-loss - | window 60 trading days
+AS20 | Bajaj Finance (BAJFINANCE, NSE India) | posted 2022-06-17 00:13 | SHORT | target 5000 | stop-loss - | window 60 trading days
+AS21 | RBL Bank (RBLBANK, NSE India) | posted 2022-06-17 00:13 | SHORT | target 40 | stop-loss - | window 60 trading days
+AS22 | State Bank of India (SBIN, NSE India) | posted 2024-03-18 23:24 | LONG | target 750 | stop-loss - | window 20 trading days
+AS23 | Zee Entertainment (ZEEL, NSE India) | posted 2024-12-03 09:31 | LONG | target 143 | stop-loss - | window 20 trading days
+AS34 | Power Finance Corporation (PFC, NSE India) | posted 2023-09-12 09:41 | SHORT | target - | stop-loss 307 | window 20 trading days
+AS38 | RBL Bank (RBLBANK, NSE India) | posted 2023-07-05 10:04 | LONG | target 200 | stop-loss - | window 20 trading days
+AS44 | Steel Authority of India (SAIL, NSE India) | posted 2024-01-04 12:25 | LONG | entry 118.9, target - | stop-loss 119 | window 20 trading days
+AS47 | Nifty 50 index (^NSEI, NSE India) | posted 2025-02-22 02:02 | SHORT | target 22000 | stop-loss - | window 20 trading days
+AS48 | Nifty 50 index (^NSEI, NSE India) | posted 2023-04-25 10:07 | LONG | target 18000 | stop-loss - | window 20 trading days
+AS49 | Nifty 50 index (^NSEI, NSE India) | posted 2024-06-02 13:05 | LONG | target 22780 | stop-loss - | window 1 trading days
+US08 | Alzamend Neuro (ALZN, US) | posted 2021-06-30 10:17 | LONG | target 12 | stop-loss - | window 1 trading days
+US10 | Vislink Technologies (VISL, US) | posted 2021-03-02 14:49 | LONG | target 4 | stop-loss - | window 1 trading days
+US13 | ABVC BioPharma (ABVC, US) | posted 2021-08-11 09:30 | LONG | target 6 | stop-loss - | window 20 trading days
+US14 | ABVC BioPharma (ABVC, US) | posted 2021-08-11 08:00 | LONG | target 4 | stop-loss - | window 20 trading days

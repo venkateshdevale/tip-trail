@@ -1,0 +1,360 @@
+---
+schema: "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json"
+version: "1"
+id: tip-trail
+name: Tip Trail
+description: "Finfluencer stock tips from SEBI orders and an SEC complaint, checked against daily prices. Verdicts are computed by Cypher. Not investment advice."
+nodes:
+  Influencer:
+    labels:
+      identifier: Influencer
+    properties:
+      brand:
+        type: STRING
+      id:
+        type: STRING
+      name:
+        type: STRING
+      note:
+        type: STRING
+    description: "A person or channel who gave stock tips. People SEBI ruled against, and SEC defendants (allegations in a complaint, not proven; see note)."
+  Tip:
+    labels:
+      identifier: Tip
+    properties:
+      adj_factor:
+        type: INTEGER
+      close_min:
+        type: INTEGER
+      direction:
+        type: STRING
+      entry_date:
+        type: STRING
+      entry_px:
+        type: FLOAT
+      entry_type:
+        type: STRING
+      evidence:
+        type: STRING
+      horizon:
+        type: INTEGER
+      id:
+        type: STRING
+      market:
+        type: STRING
+      note:
+        type: STRING
+      open_min:
+        type: INTEGER
+      page:
+        type: STRING
+      posted_date:
+        type: STRING
+      quote:
+        type: STRING
+      source:
+        type: STRING
+      stock:
+        type: STRING
+      stoploss:
+        type: INTEGER
+      stoploss_raw:
+        type: INTEGER
+      symbol:
+        type: STRING
+      target:
+        type: FLOAT
+      target_raw:
+        type: FLOAT
+      venue:
+        type: STRING
+      adj_note:
+        type: STRING
+      entry:
+        type: INTEGER
+      entry_raw:
+        type: INTEGER
+      posted_min:
+        type: INTEGER
+      posted_time:
+        type: STRING
+    description: "One stock tip, quoted word for word from a SEBI order or SEC complaint, with document + page. Levels (entry/target/stoploss) are split-adjusted; *_raw are as said."
+  Stock:
+    labels:
+      identifier: Stock
+    properties:
+      name:
+        type: STRING
+      symbol:
+        type: STRING
+    description: "An NSE (market IN) or US (market US) stock or index, by symbol."
+  Verdict:
+    labels:
+      identifier: Verdict
+    properties:
+      computed_by:
+        type: STRING
+      days:
+        type: INTEGER
+      entry_date:
+        type: STRING
+      entry_px:
+        type: FLOAT
+      horizon:
+        type: INTEGER
+      max_gain_pct:
+        type: FLOAT
+      max_loss_pct:
+        type: FLOAT
+      resolved_on:
+        type: STRING
+      result:
+        type: STRING
+      return_at_horizon_pct:
+        type: FLOAT
+      rule:
+        type: STRING
+      tip:
+        type: STRING
+      window_end:
+        type: STRING
+    description: "What actually happened after a tip, computed by Cypher from daily prices: HIT_TARGET, HIT_STOPLOSS, EXPIRED, NO_LEVELS, NOT_TRIGGERED, TARGET_PASSED_AT_ENTRY, STOP_PASSED_AT_ENTRY, NO_PRICE, OPEN."
+  Channel:
+    labels:
+      identifier: Channel
+    properties:
+      fee_inr:
+        type: INTEGER
+      kind:
+        type: STRING
+      members:
+        type: INTEGER
+      name:
+        type: STRING
+      source:
+        type: STRING
+    description: "A paid WhatsApp group, paid session batch, X (Twitter) or Discord where tips were carried. members = group size from the order."
+  SebiOrder:
+    labels:
+      identifier: SebiOrder
+    properties:
+      date:
+        type: STRING
+      id:
+        type: STRING
+      kind:
+        type: STRING
+      source:
+        type: STRING
+      url:
+        type: STRING
+    description: A regulator action on an influencer (SEBI warning / interim order / final order) with date and PDF url.
+  Source:
+    labels:
+      identifier: Source
+    properties:
+      date:
+        type: STRING
+      id:
+        type: STRING
+      kind:
+        type: STRING
+      title:
+        type: STRING
+      url:
+        type: STRING
+    description: "A public document a tip is quoted from (SEBI order, SEC complaint), with url."
+  Fact:
+    labels:
+      identifier: Fact
+    properties:
+      id:
+        type: STRING
+      kind:
+        type: STRING
+      source:
+        type: STRING
+      text:
+        type: STRING
+      value:
+        type: STRING
+    description: "A number quoted from an order (claim or record), e.g. participants' losses. Not computed by Tip Trail."
+relationships:
+  POSTED:
+    type: POSTED
+    from:
+      node: Influencer
+    to:
+      node: Tip
+    properties:
+      date:
+        type: STRING
+      time:
+        type: STRING
+    description: "The influencer gave this tip (date, time)."
+  "ON":
+    type: "ON"
+    from:
+      node: Tip
+    to:
+      node: Stock
+    description: The tip is about this stock.
+  OUTCOME:
+    type: OUTCOME
+    from:
+      node: Tip
+    to:
+      node: Verdict
+    description: The verdict Cypher computed for the tip.
+  CARRIED:
+    type: CARRIED
+    from:
+      node: Channel
+    to:
+      node: Tip
+    properties:
+      at_min:
+        type: INTEGER
+      basis:
+        type: STRING
+      date:
+        type: STRING
+      minutes_after:
+        type: INTEGER
+      source:
+        type: STRING
+      time:
+        type: STRING
+    description: The channel carried this tip; minutes_after = delay after the first channel.
+  CO_POSTED:
+    type: CO_POSTED
+    from:
+      node: Channel
+    to:
+      node: Channel
+    properties:
+      tips:
+        type: INTEGER
+    description: Two channels carried the same tip within 15 minutes; tips = how many.
+  MEMBERS_TRADED:
+    type: MEMBERS_TRADED
+    from:
+      node: Channel
+    to:
+      node: Tip
+    properties:
+      buy:
+        type: INTEGER
+      segment:
+        type: STRING
+      sell:
+        type: INTEGER
+      source:
+        type: STRING
+      traded_on:
+        type: STRING
+    description: "Members SEBI found placing orders after the tip (buy, sell, segment)."
+  OWN_ORDER:
+    type: OWN_ORDER
+    from:
+      node: Influencer
+    to:
+      node: Tip
+    properties:
+      checked:
+        type: STRING
+      result:
+        type: STRING
+      source:
+        type: STRING
+    description: "Exchange data on the tipster's own order in that stock that day (result 'none')."
+  RULED_BY:
+    type: RULED_BY
+    from:
+      node: Influencer
+    to:
+      node: SebiOrder
+    description: The regulator acted against this influencer.
+  CITES:
+    type: CITES
+    from:
+      node: Tip
+    to:
+      node: Source
+    properties:
+      page:
+        type: STRING
+    description: The document and page the tip is quoted from.
+  HAS_FACT:
+    type: HAS_FACT
+    from:
+      node: Influencer
+    to:
+      node: Fact
+    description: A quoted claim or record about the influencer.
+  SAID:
+    type: SAID
+    from:
+      node: Influencer
+    to:
+      node: Stock
+    properties:
+      at_min:
+        type: INTEGER
+      date:
+        type: STRING
+      id:
+        type: STRING
+      source:
+        type: STRING
+      text:
+        type: STRING
+      time:
+        type: STRING
+    description: "US minute log: a post about the stock (date, time, at_min, text)."
+  SOLD:
+    type: SOLD
+    from:
+      node: Influencer
+    to:
+      node: Stock
+    properties:
+      at_min:
+        type: INTEGER
+      date:
+        type: STRING
+      id:
+        type: STRING
+      price:
+        type: FLOAT
+      shares:
+        type: INTEGER
+      source:
+        type: STRING
+      time:
+        type: STRING
+      window:
+        type: STRING
+    description: "US minute log: the influencer sold shares (date, time, at_min, shares, price)."
+  BOUGHT:
+    type: BOUGHT
+    from:
+      node: Influencer
+    to:
+      node: Stock
+    properties:
+      at_min:
+        type: INTEGER
+      date:
+        type: STRING
+      id:
+        type: STRING
+      price:
+        type: FLOAT
+      shares:
+        type: INTEGER
+      source:
+        type: STRING
+      time:
+        type: STRING
+    description: "US minute log: the influencer bought shares."

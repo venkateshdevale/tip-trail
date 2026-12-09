@@ -1,0 +1,38 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090b;overflow:hidden;font-family:"Inter",sans-serif;color:#e7e9ea}
+.bg{position:absolute;inset:0;background-image:linear-gradient(rgba(34,211,238,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.045) 1px,transparent 1px);background-size:64px 64px}
+.vig{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 45%,transparent 40%,rgba(0,0,0,.75))}
+.mono{font-family:"IBM Plex Mono",monospace}
+.kicker{position:absolute;left:150px;top:110px;font:600 22px "IBM Plex Mono",monospace;letter-spacing:.28em;color:#22d3ee}
+.shot{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.tag{display:inline-block;border:2px solid currentColor;padding:6px 14px;font:700 22px "IBM Plex Mono",monospace;letter-spacing:.18em}
+
+#c-doc{position:absolute;left:250px;top:150px;width:1420px;height:640px;background:#f3f1ea;color:#16181a;padding:60px 70px;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+#c-doc .h{font:700 26px "IBM Plex Mono",monospace;letter-spacing:.06em}
+#c-doc .s{font:500 22px "IBM Plex Mono",monospace;color:#555;margin:14px 0 40px}
+#c-doc p{font:400 34px/1.55 "EB Garamond",serif;margin:0 0 18px;color:#333}
+#c-hl{position:relative;display:inline}
+#c-mark{position:absolute;left:-6px;right:-6px;top:4px;bottom:0;background:#f5b942;opacity:.55;transform-origin:0 50%}
+#c-big{position:absolute;right:200px;top:600px;font:900 150px Inter;color:#ff6b6b;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+#c-stamp{position:absolute;left:300px;top:700px;color:#f5b942;background:#07090b}
+</style>
+  <div id="root" data-composition-id="complaint" data-width="1920" data-height="1080">
+    <div class="bg" data-layout-ignore></div>
+    <div id="c-doc"><div class="h">SECURITIES AND EXCHANGE COMMISSION v. CONSTANTIN et al.</div><div class="s">Case 4:22-cv-04306 · S.D. Tex. · filed 13 Dec 2022 · Complaint, page 2</div>
+      <p>To their legions of followers on social media, the eight defendants have, for years, promoted themselves as trustworthy stock-picking gurus…</p>
+      <p><span id="c-hl"><span id="c-mark"></span>Defendants earned approximately $100 million from this stock-manipulation scheme.</span></p></div>
+    <div id="c-big">$100M</div>
+    <div id="c-stamp" class="tag">ALLEGED · NOT PROVEN</div>
+    <div class="vig" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c-doc", {opacity:0, y:80, rotation:-1.5}, {opacity:1, y:0, rotation:0, duration:.8, ease:"power3.out"}, 0.1);
+    tl.fromTo("#c-mark", {scaleX:0}, {scaleX:1, duration:.9, ease:"power2.inOut"}, 3.6);
+    tl.fromTo("#c-big", {opacity:0, scale:.6}, {opacity:1, scale:1, duration:.45, ease:"back.out(2)"}, 6.1);
+    tl.fromTo("#c-stamp", {opacity:0, scale:1.6}, {opacity:1, scale:1, duration:.25, ease:"power4.in"}, 3.7);
+    tl.to("#c-doc", {scale:1.03, duration:8, ease:"none"}, 0.1);
+    window.__timelines["complaint"] = tl;
+  </script>
+</template>

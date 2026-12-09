@@ -1,0 +1,34 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090b;overflow:hidden;font-family:"Inter",sans-serif;color:#e7e9ea}
+.bg{position:absolute;inset:0;background-image:linear-gradient(rgba(34,211,238,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.045) 1px,transparent 1px);background-size:64px 64px}
+.vig{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 45%,transparent 40%,rgba(0,0,0,.75))}
+.mono{font-family:"IBM Plex Mono",monospace}
+.kicker{position:absolute;left:150px;top:110px;font:600 22px "IBM Plex Mono",monospace;letter-spacing:.28em;color:#22d3ee}
+.shot{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.tag{display:inline-block;border:2px solid currentColor;padding:6px 14px;font:700 22px "IBM Plex Mono",monospace;letter-spacing:.18em}
+
+#x-shot{transform-origin:40% 38%}
+#x-t{position:absolute;left:150px;top:150px;font:700 64px Inter;color:#fff;text-shadow:0 4px 24px #000}
+#x-t b{color:#ff6b6b}
+#x-s{position:absolute;left:150px;top:250px;font:600 26px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#f5b942;text-shadow:0 2px 12px #000}
+#x-same{position:absolute;right:160px;top:160px;color:#22d3ee;background:rgba(7,9,11,.92);font-size:30px}
+</style>
+  <div id="root" data-composition-id="ripple" data-width="1920" data-height="1080">
+    <div class="bg" data-layout-ignore></div>
+    <img id="x-shot" class="shot" src="assets/cc-ripple.png" alt="World ripple view">
+    <div id="x-t">One bad day on <b>Wall Street</b>…</div>
+    <div id="x-s">4 APR 2025 · S&amp;P 500 −6.0% · US TARIFF ANNOUNCEMENT</div>
+    <div id="x-same" class="tag">SAME GRAPH · SAME TAB</div>
+    <div class="vig" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#x-shot", {opacity:0, scale:1.3}, {opacity:1, scale:1.12, duration:1, ease:"power3.out"}, 0);
+    tl.to("#x-shot", {scale:1.02, duration:5.4, ease:"none"}, 1);
+    tl.fromTo("#x-t", {opacity:0, y:20}, {opacity:1, y:0, duration:.4}, 0.2);
+    tl.fromTo("#x-s", {opacity:0}, {opacity:1, duration:.4}, 1.4);
+    tl.fromTo("#x-same", {opacity:0, scale:1.5}, {opacity:1, scale:1, duration:.25, ease:"power4.in"}, 4.48);
+    window.__timelines["ripple"] = tl;
+  </script>
+</template>

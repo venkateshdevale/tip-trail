@@ -1,0 +1,14 @@
+node_modules/
+.cache/
+dist/*.rl
+dist/*.auth-token
+
+# local build / caches
+video/.hyperframes/
+video/node_modules/
+video/renders/
+*.log
+.env
+.env.*
+video/CLAUDE.md
+video/AGENTS.md

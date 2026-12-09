@@ -1,0 +1,11 @@
+Ten seventeen a.m. A stock influencer with a big following posts: "I have some added. I think it breaks twelve today."
+His followers see it. Two minutes later... he's selling.
+That's not a movie. It's from an SEC complaint. Eight influencers allegedly made about a hundred million dollars this way.
+So we built Tip Trail. Paste any tip, and it answers three questions: did it work, who copied it, and who sold?
+Here's the trick. Every tip becomes a trail in a graph: the post, the groups it spread to, and every single day of the stock's price. Relate, a graph database running right inside your browser, walks that trail. No server. No AI guessing. Just Cypher, writing the verdict.
+Thirty-one of forty-three "I'm buying" posts were followed by the poster's own sale within ten minutes. One graph pattern found them all.
+In India, one message hit ten paid groups in two minutes. The graph flagged that tipster seventeen months before the regulator did.
+And it's not just the past. Paste today's tip, and Relate walks every twenty-day stretch of that stock since 2020 to show what usually happens next. History, not a forecast.
+One bad day on Wall Street? Watch it ripple to nine other markets. Same graph, same tab.
+Your tips stay private, in a Relate database inside your own browser. It even spots reworded copies with a vector index.
+Tip Trail. Every tip leaves a trail. Now you can follow it, before you follow the tip.

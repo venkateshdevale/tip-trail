@@ -1,0 +1,8 @@
+# Deploy: npx wrangler@3 login   then   npx wrangler@3 deploy
+name = "tip-trail-relay"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+# Comma-separated origins allowed to call the relay (localhost is always allowed). Put your GitHub Pages origin here.
+ALLOWED_ORIGINS = "https://YOUR-GITHUB-USERNAME.github.io"

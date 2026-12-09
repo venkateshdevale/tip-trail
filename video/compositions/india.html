@@ -1,0 +1,35 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090b;overflow:hidden;font-family:"Inter",sans-serif;color:#e7e9ea}
+.bg{position:absolute;inset:0;background-image:linear-gradient(rgba(34,211,238,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.045) 1px,transparent 1px);background-size:64px 64px}
+.vig{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 45%,transparent 40%,rgba(0,0,0,.75))}
+.mono{font-family:"IBM Plex Mono",monospace}
+.kicker{position:absolute;left:150px;top:110px;font:600 22px "IBM Plex Mono",monospace;letter-spacing:.28em;color:#22d3ee}
+.shot{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.tag{display:inline-block;border:2px solid currentColor;padding:6px 14px;font:700 22px "IBM Plex Mono",monospace;letter-spacing:.18em}
+
+#n-a{transform-origin:55% 55%}#n-b{opacity:0}
+#n-dim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,9,11,.9),rgba(7,9,11,.2) 55%)}
+#n-t{position:absolute;left:150px;top:170px;width:820px;font:700 66px/1.15 Inter;color:#fff}
+#n-t b{color:#f5b942}
+#n-big{position:absolute;left:150px;top:520px;font:900 190px/1 Inter;color:#ff6b6b;letter-spacing:-.03em}
+#n-big small{display:block;font:600 34px Inter;color:#e7e9ea;letter-spacing:0;margin-top:16px}
+</style>
+  <div id="root" data-composition-id="india" data-width="1920" data-height="1080">
+    <div class="bg" data-layout-ignore></div>
+    <img id="n-a" class="shot" src="assets/cc-in.png" alt="Command Center, India case">
+    <img id="n-b" class="shot" src="assets/cc-in-alerts.png" alt="Command Center, early warnings">
+    <div id="n-dim"></div>
+    <div id="n-t">India: <b>one message</b>, 10 paid groups, 2 minutes.</div>
+    <div id="n-big">17 months<small>before the regulator's warning, the graph raised the flag.</small></div>
+    <div class="vig" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#n-a", {scale:1.25, opacity:0}, {scale:1.08, opacity:1, duration:1, ease:"power3.out"}, 0);
+    tl.fromTo("#n-t", {opacity:0, x:-40}, {opacity:1, x:0, duration:.5}, 0.4);
+    tl.fromTo("#n-b", {opacity:0}, {opacity:1, duration:.5}, 4.4);
+    tl.fromTo("#n-big", {opacity:0, y:40}, {opacity:1, y:0, duration:.45, ease:"power3.out"}, 6.2);
+    window.__timelines["india"] = tl;
+  </script>
+</template>

@@ -1,0 +1,15 @@
+id,influencer,posted_date,posted_time,venue,stock,symbol,direction,entry,entry_type,target,stoploss,horizon_days,quote,source,page,note,evidence,market
+US01,Stefan Hrvatin,2021-09-02,09:30,X (Twitter),Camber Energy,CEI,LONG,,market,1,,20,"$CEI let the $1 run begin.",SEC-ATLAS,23,"Bought 100,000 shares as he posted, sold them all 2 minutes later (SEC)",text,US
+US02,Edward Constantin,2021-09-01,13:58,X (Twitter),Camber Energy,CEI,LONG,.51,market,2,,20,"$CEI average .51 swinging with [Hrvatin] for $2+.",SEC-ATLAS,22-23,,text,US
+US03,Edward Constantin,2021-09-13,,X (Twitter),Camber Energy,CEI,LONG,,market,3,,20,"$CEI $3-5+.",SEC-ATLAS,23,Lower end of $3-5 used,text,US
+US04,Edward Constantin,2021-09-28,,X (Twitter),Camber Energy,CEI,LONG,,market,5,,20,"$CEI We consolidate at $3 and then we push to $5 then $10.",SEC-ATLAS,23,,text,US
+US05,Stefan Hrvatin,2021-09-29,10:30,X (Twitter),Camber Energy,CEI,LONG,,today,4,,1,"$CEI get ready for the next leg up. We're aiming for $4 today.",SEC-ATLAS,23,"Bought 100,000 shares one minute before, sold all 5 minutes after (SEC)",text,US
+US06,Edward Constantin,2021-09-29,,X (Twitter),Camber Energy,CEI,LONG,,market,10,,20,"$CEI shorts are screwed. See you at $10.",SEC-ATLAS,23,,text,US
+US07,Edward Constantin,2021-10-05,,X (Twitter),Camber Energy,CEI,LONG,,market,10,,20,"$CEI $10+",SEC-ATLAS,24,"About half an hour later he sold all 2,070,000 shares at $2.61 average (SEC)",text,US
+US08,Gary Deel,2021-06-30,10:17,X (Twitter),Alzamend Neuro,ALZN,LONG,,today,12,,1,"I think $ALZN is the next sick mover. I have some added. I think it breaks 12 today.",SEC-ATLAS,25,"Sold 39,000 shares in the 2 minutes after posting (SEC)",text,US
+US09,Gary Deel,2021-08-04,16:23,X (Twitter),Camber Energy,CEI,LONG,,market,1,,20,"I think this stock will eventually get back to $1 the chart has room to $3 but I'll will gracefully make my exit around $1.",SEC-ATLAS,21,,text,US
+US10,Gary Deel,2021-03-02,14:49,Atlas Trading Discord,Vislink Technologies,VISL,LONG,,today,4,,1,"VISL breaking 4",SEC-ATLAS,29,"Sold 20,000 shares in the 3 minutes after posting (SEC)",text,US
+US11,Perry Matlock,2021-02-12,16:50,Atlas Trading Discord,Torchlight Energy,TRCH,LONG,,market,4,,1,"TRCH going to 4+ after hours on [Hennessey] new found covid DD",SEC-ATLAS,34,"Selling 49,602 shares at the same time (SEC)",text,US
+US12,Perry Matlock,2021-02-12,16:49,X (Twitter),Torchlight Energy,TRCH,LONG,,market,,,20,"$TRCH I smacked 50k on this news. She's going to all time highs",SEC-ATLAS,34,,text,US
+US13,John Rybarcyzk,2021-08-11,09:30,X (Twitter),ABVC BioPharma,ABVC,LONG,,market,6,,20,"$ABVC Long $6+++",SEC-ATLAS,36,"Sold all his shares between 9:30 and 12:25 the same day (SEC)",text,US
+US14,John Rybarcyzk,2021-08-11,08:00,X (Twitter),ABVC BioPharma,ABVC,LONG,,market,4,,20,"NO sleep just waking up too lol $ABVC looking strong still!!$4/$4.50 breakouts next.",SEC-ATLAS,36,,text,US

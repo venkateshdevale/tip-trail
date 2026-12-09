@@ -1,0 +1,114 @@
+[
+ {
+  "id": "AS01",
+  "ai_guess": 400,
+  "real_first_price": 419.55,
+  "date": "2025-04-28",
+  "error_pct": -4.7
+ },
+ {
+  "id": "AS02",
+  "ai_guess": 2400,
+  "real_first_price": 2945,
+  "date": "2025-03-10",
+  "error_pct": -18.5
+ },
+ {
+  "id": "AS03",
+  "ai_guess": 275,
+  "real_first_price": 271.9,
+  "date": "2024-05-13",
+  "error_pct": 1.1
+ },
+ {
+  "id": "AS06",
+  "ai_guess": 4550,
+  "real_first_price": 4689.8,
+  "date": "2020-11-25",
+  "error_pct": -3
+ },
+ {
+  "id": "AS08",
+  "ai_guess": 82,
+  "real_first_price": 88.15,
+  "date": "2023-12-14",
+  "error_pct": -7
+ },
+ {
+  "id": "AS12",
+  "ai_guess": 415,
+  "real_first_price": 430.25,
+  "date": "2025-05-05",
+  "error_pct": -3.5
+ },
+ {
+  "id": "AS13",
+  "ai_guess": 1780,
+  "real_first_price": 1793.8,
+  "date": "2024-04-08",
+  "error_pct": -0.8
+ },
+ {
+  "id": "AS14",
+  "ai_guess": 1780,
+  "real_first_price": 1793.8,
+  "date": "2024-04-08",
+  "error_pct": -0.8
+ },
+ {
+  "id": "AS22",
+  "ai_guess": 770,
+  "real_first_price": 730,
+  "date": "2024-03-19",
+  "error_pct": 5.5
+ },
+ {
+  "id": "AS23",
+  "ai_guess": 135,
+  "real_first_price": 138.17,
+  "date": "2024-12-03",
+  "error_pct": -2.3
+ },
+ {
+  "id": "AS34",
+  "ai_guess": 295,
+  "real_first_price": 282.9,
+  "date": "2023-09-12",
+  "error_pct": 4.3
+ },
+ {
+  "id": "AS38",
+  "ai_guess": 195,
+  "real_first_price": 190.65,
+  "date": "2023-07-05",
+  "error_pct": 2.3
+ },
+ {
+  "id": "AS44",
+  "ai_guess": 118,
+  "real_first_price": 118.65,
+  "date": "2024-01-04",
+  "error_pct": -0.5
+ },
+ {
+  "id": "AS47",
+  "ai_guess": 22500,
+  "real_first_price": 22609.35,
+  "date": "2025-02-24",
+  "error_pct": -0.5
+ },
+ {
+  "id": "AS48",
+  "ai_guess": 18150,
+  "real_first_price": 17769.25,
+  "date": "2023-04-25",
+  "error_pct": 2.1
+ },
+ {
+  "id": "AS49",
+  "ai_guess": 22500,
+  "real_first_price": 23337.9,
+  "date": "2024-06-03",
+  "error_pct": -3.6
+ }
+]

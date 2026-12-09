@@ -1,0 +1,43 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090b;overflow:hidden;font-family:"Inter",sans-serif;color:#e7e9ea}
+.bg{position:absolute;inset:0;background-image:linear-gradient(rgba(34,211,238,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.045) 1px,transparent 1px);background-size:64px 64px}
+.vig{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 45%,transparent 40%,rgba(0,0,0,.75))}
+.mono{font-family:"IBM Plex Mono",monospace}
+.kicker{position:absolute;left:150px;top:110px;font:600 22px "IBM Plex Mono",monospace;letter-spacing:.28em;color:#22d3ee}
+.shot{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.tag{display:inline-block;border:2px solid currentColor;padding:6px 14px;font:700 22px "IBM Plex Mono",monospace;letter-spacing:.18em}
+
+#v-win{position:absolute;left:260px;top:170px;width:1400px;height:620px;border:2px solid #2c3337;background:#0b0e10}
+#v-bar{height:56px;border-bottom:1px solid #2c3337;display:flex;align-items:center;gap:12px;padding:0 22px}
+#v-bar i{width:14px;height:14px;border-radius:50%;background:#2c3337;display:block}
+#v-url{margin-left:20px;font:500 22px "IBM Plex Mono",monospace;color:#6c7378}
+#v-lock{position:absolute;left:60px;top:110px;display:flex;align-items:center;gap:18px;font:700 40px Inter}
+#v-lock span{font:600 22px "IBM Plex Mono",monospace;letter-spacing:.14em;color:#3ddc97;display:block}
+.msg{position:absolute;width:560px;padding:24px 28px;background:#121719;border:1px solid #2c3337;font:500 30px/1.35 Inter}
+.msg small{display:block;font:600 18px "IBM Plex Mono",monospace;color:#6c7378;letter-spacing:.1em;margin-bottom:8px}
+#v-m1{left:60px;top:300px}#v-m2{left:780px;top:300px}
+#v-link{position:absolute;left:620px;top:390px;width:160px;height:4px;background:#22d3ee;transform-origin:0 50%}
+#v-match{position:absolute;left:470px;top:500px;color:#22d3ee;background:#0b0e10;font-size:28px}
+</style>
+  <div id="root" data-composition-id="private" data-width="1920" data-height="1080">
+    <div class="bg" data-layout-ignore></div>
+    <div id="v-win"><div id="v-bar"><i></i><i></i><i></i><div id="v-url">your browser · OPFS · private Relate database</div></div>
+      <div id="v-lock"><svg width="48" height="56" viewBox="0 0 24 28" fill="none" stroke="#3ddc97" stroke-width="2.2"><rect x="3" y="12" width="18" height="14" rx="2"/><path d="M7 12V8a5 5 0 0 1 10 0v4"/></svg><div><span>NEVER UPLOADED</span>Your tips stay on your device.</div></div>
+      <div class="msg" id="v-m1"><small>CHANNEL A · 09:35</small>Jackpot call 💰 BUY TATASTEEL @179.9 target 194.3</div>
+      <div class="msg" id="v-m2"><small>CHANNEL B · 09:41</small>Tata Steel buy near 180, tgt 194 🚀 don't miss</div>
+      <div id="v-link"></div>
+      <div id="v-match" class="tag">VECTOR INDEX · SAME TIP, REWORDED</div></div>
+    <div class="vig" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#v-win", {opacity:0, y:50}, {opacity:1, y:0, duration:.6, ease:"power3.out"}, 0.1);
+    tl.fromTo("#v-lock", {opacity:0}, {opacity:1, duration:.4}, 0.9);
+    tl.fromTo("#v-m1", {opacity:0, x:-30}, {opacity:1, x:0, duration:.4}, 3.0);
+    tl.fromTo("#v-m2", {opacity:0, x:30}, {opacity:1, x:0, duration:.4}, 3.6);
+    tl.fromTo("#v-link", {scaleX:0}, {scaleX:1, duration:.4, ease:"power2.out"}, 5.0);
+    tl.fromTo("#v-match", {opacity:0, scale:1.5}, {opacity:1, scale:1, duration:.25, ease:"power4.in"}, 5.3);
+    window.__timelines["private"] = tl;
+  </script>
+</template>

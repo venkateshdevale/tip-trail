@@ -1,0 +1,34 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090b;overflow:hidden;font-family:"Inter",sans-serif;color:#e7e9ea}
+.bg{position:absolute;inset:0;background-image:linear-gradient(rgba(34,211,238,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.045) 1px,transparent 1px);background-size:64px 64px}
+.vig{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 45%,transparent 40%,rgba(0,0,0,.75))}
+.mono{font-family:"IBM Plex Mono",monospace}
+.kicker{position:absolute;left:150px;top:110px;font:600 22px "IBM Plex Mono",monospace;letter-spacing:.28em;color:#22d3ee}
+.shot{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.tag{display:inline-block;border:2px solid currentColor;padding:6px 14px;font:700 22px "IBM Plex Mono",monospace;letter-spacing:.18em}
+
+#i-shot{opacity:.9;transform-origin:50% 40%}
+#i-dim{position:absolute;inset:0;background:rgba(7,9,11,.45)}
+#i-qs{position:absolute;left:0;right:0;top:760px;display:flex;justify-content:center;gap:24px}
+.q{padding:20px 30px;border:2px solid #22d3ee;background:rgba(8,20,24,.95);font:700 40px Inter;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.q b{color:#22d3ee;font:700 26px "IBM Plex Mono",monospace;margin-right:12px}
+</style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div class="bg" data-layout-ignore></div>
+    <img id="i-shot" class="shot" src="assets/hero.png" alt="Tip Trail landing page">
+    <div id="i-dim"></div>
+    <div id="i-qs"><div class="q" id="i-q1"><b>1</b>Did it work?</div><div class="q" id="i-q2"><b>2</b>Who copied it?</div><div class="q" id="i-q3"><b>3</b>Who sold?</div></div>
+    <div class="vig" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#i-shot", {scale:1.12, opacity:0}, {scale:1, opacity:.95, duration:1.2, ease:"power3.out"}, 0);
+    tl.to("#i-shot", {scale:1.05, duration:7, ease:"none"}, 1.2);
+    tl.fromTo("#i-dim", {opacity:0}, {opacity:1, duration:.6}, 4.6);
+    tl.fromTo("#i-q1", {opacity:0, y:40}, {opacity:1, y:0, duration:.35, ease:"power3.out"}, 5.2);
+    tl.fromTo("#i-q2", {opacity:0, y:40}, {opacity:1, y:0, duration:.35, ease:"power3.out"}, 6.24);
+    tl.fromTo("#i-q3", {opacity:0, y:40}, {opacity:1, y:0, duration:.35, ease:"power3.out"}, 7.52);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>
